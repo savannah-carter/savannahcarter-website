@@ -129,12 +129,19 @@ assert len(DEALS) == 23
 UNDERWAY = [d for d in DEALS if d[5]]
 SOLD = [d for d in DEALS if not d[5]]
 
+# live listings for deals on the market (from agents' emails, 14 Dec 26)
+LISTINGS = {
+    "Walsh Road": "https://www.trademe.co.nz/a/property/residential/sale/taranaki/new-plymouth/westown/listing/6274905245",
+    "Johnston Street": "https://www.propertybrokers.co.nz/residential/sale/16a-b-johnston-street-gore-gore",
+}
+
 def table(ds, caption):
     # card grid (she did not like tables, 14 Dec 26)
     cards = "".join(
         '<li class="reveal"><div class="premium-card card-lift card h-full"><p class="eyebrow c-quiet">%s</p>'
-        '<h3 class="h-xl mt-3">%s</h3><p class="small mt-1">%s · bought %s</p><p class="deal-status mt-4">%s</p></div></li>'
-        % (st, s, t, b, o) for s, t, st, b, o, _ in ds)
+        '<h3 class="h-xl mt-3">%s</h3><p class="small mt-1">%s · bought %s</p><p class="deal-status mt-4">%s</p>%s</div></li>'
+        % (st, s, t, b, o, ('<p class="mt-3"><a href="%s" target="_blank" rel="noopener" class="nav-underline link-strong">View the listing</a></p>' % LISTINGS[s]) if s in LISTINGS else "")
+        for s, t, st, b, o, _ in ds)
     return '<ul class="deal-grid grid gap-6 sm-cols-2 lg-cols-3 mt-10" aria-label="%s">%s</ul>' % (caption, cards)
 
 STATS = ('<section class="section tone-alt"><div class="container"><div class="grid gap-8 sm-cols-3">'
@@ -147,7 +154,8 @@ STATS = ('<section class="section tone-alt"><div class="container"><div class="g
 recent = DEALS[:6]
 cards = "".join(
     '<div class="reveal"><div class="premium-card card-lift card h-full"><p class="eyebrow c-quiet">%s</p>'
-    '<h3 class="h-xl mt-3">%s</h3><p class="small mt-1">%s</p><p class="deal-status mt-4">%s</p></div></div>' % (st, s, t, o)
+    '<h3 class="h-xl mt-3">%s</h3><p class="small mt-1">%s</p><p class="deal-status mt-4">%s</p>%s</div></div>' % (st, s, t, o,
+    ('<p class="mt-3"><a href="%s" target="_blank" rel="noopener" class="nav-underline link-strong">View the listing</a></p>' % LISTINGS[s]) if s in LISTINGS else "")
     for s, t, st, b, o, _ in recent)
 
 home = f'''<section class="hero"><div class="container grid gap-10 items-center lg-hero">
