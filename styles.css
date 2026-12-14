@@ -428,3 +428,5 @@ textarea.input { resize: vertical; }
 /* deal cards (replaced the tables) */
 .deal-grid { list-style: none; padding: 0; margin-left: 0; }
 .deal-grid > li { margin: 0; }
+
+.mb-5 { margin-bottom: 1.25rem; }

@@ -135,12 +135,39 @@ LISTINGS = {
     "Johnston Street": "https://www.propertybrokers.co.nz/residential/sale/16a-b-johnston-street-gore-gore",
 }
 
+# before and after photos shown inside the deal cards (her OneDrive deal folders; mix of rooms)
+# key: (street, strategy) -> (image slug, room)
+PHOTOS = {
+    ("Bledisloe Street", "Flip, joint venture"): ("bledisloe", "Back of the house"),
+    ("Cambridge Street", "Flip, joint venture"): ("cambridge", "Lounge"),
+    ("Morton Street", "Flip, joint venture"): ("morton", "Kitchen"),
+    ("St Andrew Street", "Flip"): ("st-andrew", "Lounge"),
+    ("Metzger Street", "Flip"): ("metzger", "Bathroom"),
+    ("Ritchie Street", "Flip, joint venture"): ("ritchie", "Bathroom"),
+    ("Mavora Crescent", "First flip"): ("mavora", "Kitchen"),
+}
+
+def photo_pair(street, strategy):
+    if (street, strategy) not in PHOTOS:
+        return ""
+    k, room = PHOTOS[(street, strategy)]
+    r = room.lower()
+    return ('<div class="ba-pair mb-5">'
+            '<figure><img src="assets/deals/%s-before.jpg" alt="%s, %s before the renovation" width="1000" height="750" loading="lazy"><figcaption>Before</figcaption></figure>'
+            '<figure><img src="assets/deals/%s-after.jpg" alt="%s, %s after the renovation" width="1000" height="750" loading="lazy"><figcaption>After</figcaption></figure>'
+            '</div>') % (k, street, r, k, street, r)
+
+def listing_link(street):
+    if street not in LISTINGS:
+        return ""
+    return '<p class="mt-3"><a href="%s" target="_blank" rel="noopener" class="nav-underline link-strong">View the listing</a></p>' % LISTINGS[street]
+
 def table(ds, caption):
-    # card grid (she did not like tables, 14 Dec 26)
+    # card grid (she did not like tables, 14 Dec 26); photos sit in the cards
     cards = "".join(
-        '<li class="reveal"><div class="premium-card card-lift card h-full"><p class="eyebrow c-quiet">%s</p>'
+        '<li class="reveal"><div class="premium-card card-lift card h-full">%s<p class="eyebrow c-quiet">%s</p>'
         '<h3 class="h-xl mt-3">%s</h3><p class="small mt-1">%s · bought %s</p><p class="deal-status mt-4">%s</p>%s</div></li>'
-        % (st, s, t, b, o, ('<p class="mt-3"><a href="%s" target="_blank" rel="noopener" class="nav-underline link-strong">View the listing</a></p>' % LISTINGS[s]) if s in LISTINGS else "")
+        % (photo_pair(s, st), st, s, t, b, o, listing_link(s))
         for s, t, st, b, o, _ in ds)
     return '<ul class="deal-grid grid gap-6 sm-cols-2 lg-cols-3 mt-10" aria-label="%s">%s</ul>' % (caption, cards)
 
@@ -151,7 +178,8 @@ STATS = ('<section class="section tone-alt"><div class="container"><div class="g
          '</div></div></section>') % (len(SOLD), len(UNDERWAY))
 
 # ---------- home ----------
-recent = DEALS[:6]
+on_market = [d for d in DEALS if d[4] == "On the market"]
+recent = (on_market + [d for d in DEALS if d not in on_market])[:6]
 cards = "".join(
     '<div class="reveal"><div class="premium-card card-lift card h-full"><p class="eyebrow c-quiet">%s</p>'
     '<h3 class="h-xl mt-3">%s</h3><p class="small mt-1">%s</p><p class="deal-status mt-4">%s</p>%s</div></div>' % (st, s, t, o,
@@ -178,14 +206,14 @@ home = f'''<section class="hero"><div class="container grid gap-10 items-center 
 <div class="reveal mt-10"><a href="deals.html" class="nav-underline link-strong">See all 23 deals</a></div></div></section>
 <section id="money-partners" class="section"><div class="container"><div class="grid gap-10 lg-split-a lg-gap-16">
 <div class="reveal"><p class="eyebrow c-amber">Money partners</p><h2 class="h2 mt-4">I work with private <span class="accent-italic">money</span> partners</h2><p class="measure mt-5 body">Alongside bank and non-bank lending, my deals are funded by a small group of private money partners. Some lend against a specific property. Others come into a deal as a joint venture partner. Every arrangement is agreed one to one, put in writing, and tied to a real property you can look up.</p><p class="measure mt-4 body">If you have money you would like working in property and want to hear how I do it, I am always happy to have a conversation.</p>
-<div class="btn-row mt-8"><a href="contact.html?about=partner" class="btn btn-primary">Talk to me about being a money partner</a></div>
+<div class="btn-row mt-8"><a href="contact.html?about=partner" class="btn btn-primary">Enquire about being a money partner</a></div>
 <p class="measure mt-6 note">This is not an offer to invest. Any arrangement is private and made one to one. Get your own legal and financial advice before you commit.</p></div>
 <div class="reveal" style="transition-delay:0.1s"><div class="premium-card card"><h3 class="h-xl">What working with me looks like</h3>
 {ticks(["A specific property, not a pooled fund", "The arrangement agreed in writing before any money moves", "Regular updates on the build, the budget and the sale", "Straight answers when something changes"], "stack-3 mt-5")}</div></div>
 </div></div></section>
 <section id="sell" class="section tone-alt"><div class="container"><div class="grid gap-10 lg-split-a lg-gap-16">
 <div class="reveal"><p class="eyebrow c-amber">Selling a property</p><h2 class="h2 mt-4">Thinking of <span class="accent-italic">selling</span>?</h2><p class="measure mt-5 body">I buy houses that need work, sections with room to subdivide, and properties where the owner wants a simple, certain sale. Condition is not a problem, and I buy across New Zealand.</p>
-<div class="btn-row mt-8"><a href="contact.html?about=sell" class="btn btn-primary">Tell me about your property</a></div></div>
+<div class="btn-row mt-8"><a href="contact.html?about=sell" class="btn btn-primary">Send me a property for sale</a></div></div>
 <div class="reveal" style="transition-delay:0.1s"><div class="premium-card card"><h3 class="h-xl">What I look for</h3>
 {ticks(["Tired houses that need a renovation", "Bigger sections that could be subdivided", "Deceased estates, mortgagee and other sales that need to happen", "Owners who want a private sale without open homes"], "stack-3 mt-5")}</div></div>
 </div></div></section>
@@ -194,22 +222,6 @@ page("index.html", "Savannah Carter · Property investor, New Zealand",
      "Savannah Carter buys, renovates, subdivides and sells houses across New Zealand. 23 deals since 2023. Get in touch about being a money partner or selling a property.",
      home, "")
 
-# ---------- before and after photos (from her OneDrive deal folders; mix of rooms) ----------
-BA = [("bledisloe", "Bledisloe Street", "Auckland", "Back of the house"), ("cambridge", "Cambridge Street", "Ashburton", "Lounge"),
-      ("morton", "Morton Street", "Invercargill", "Kitchen"), ("st-andrew", "St Andrew Street", "Invercargill", "Lounge"),
-      ("metzger", "Metzger Street", "Invercargill", "Bathroom"), ("ritchie", "Ritchie Street", "Invercargill", "Bathroom"),
-      ("mavora", "Mavora Crescent", "Invercargill", "Kitchen")]
-ba_cards = "".join(
-    '<div class="reveal ba-card"><div class="ba-pair">'
-    '<figure><img src="assets/deals/%s-before.jpg" alt="%s, %s before the renovation" width="1000" height="750" loading="lazy"><figcaption>Before</figcaption></figure>'
-    '<figure><img src="assets/deals/%s-after.jpg" alt="%s, %s after the renovation" width="1000" height="750" loading="lazy"><figcaption>After</figcaption></figure>'
-    '</div><p class="mt-3"><span class="deal-street">%s</span> <span class="deal-town">%s</span> <span class="deal-town">· %s</span></p></div>'
-    % (k, s, r.lower(), k, s, r.lower(), s, t, r)
-    for k, s, t, r in BA)
-BA_SECTION = ('<section class="section"><div class="container"><div class="reveal"><h2 class="h2">Before and <span class="accent-italic">after</span></h2>'
-              '<p class="measure mt-4 body">A look inside and outside some of my finished renovations.</p></div>'
-              '<div class="grid gap-10 lg-cols-2 mt-10">%s</div></div></section>') % ba_cards
-
 # ---------- deals ----------
 deals = f'''<section class="section"><div class="container"><div class="reveal max-3xl"><p class="eyebrow c-amber">Deals</p><h1 class="h1 mt-4">Twenty-three deals since <span class="accent-italic">2023</span></h1><p class="measure mt-6 lead">Every property I have bought, newest first. Flips, subdivisions, joint ventures and a rental and development project, across ten towns from Invercargill to Auckland.</p></div></div></section>
 {STATS}
@@ -217,8 +229,7 @@ deals = f'''<section class="section"><div class="container"><div class="reveal m
 {table(UNDERWAY, "Deals underway")}</div></section>
 <section class="section tone-alt"><div class="container"><div class="reveal"><h2 class="h2">Completed</h2><p class="measure mt-4 body">{len(SOLD)} properties bought and sold.</p></div>
 {table(SOLD, "Completed deals")}</div></section>
-{BA_SECTION}
-<section class="section"><div class="container"><div class="reveal max-3xl"><h2 class="h2">Want to be part of the <span class="accent-italic">next</span> one?</h2><p class="measure mt-5 body">I work with private money partners, and I am always looking for the next property. If either is you, get in touch.</p><div class="btn-row mt-8"><a href="contact.html?about=partner" class="btn btn-primary">Become a money partner</a><a href="contact.html?about=sell" class="btn btn-secondary">I buy property</a></div></div></div></section>
+<section class="section"><div class="container"><div class="reveal max-3xl"><h2 class="h2">Want to be part of the <span class="accent-italic">next</span> one?</h2><p class="measure mt-5 body">I work with private money partners, and I am always looking for the next property. If either is you, get in touch.</p><div class="btn-row mt-8"><a href="contact.html?about=partner" class="btn btn-primary">Enquire about being a money partner</a><a href="contact.html?about=sell" class="btn btn-secondary">Send me a property for sale</a></div></div></div></section>
 '''
 page("deals.html", "Deals · Savannah Carter",
      "All 23 property deals Savannah Carter has bought since 2023: flips, subdivisions and joint ventures across New Zealand.",
@@ -240,7 +251,7 @@ about = f'''<section class="section"><div class="container"><div class="grid gap
 <section class="section"><div class="container"><div class="grid gap-10 lg-split-a lg-gap-16">
 <div class="reveal"><p class="eyebrow c-amber">How I work</p><h2 class="h2 mt-4">Numbers first, <span class="accent-italic">always</span></h2>
 {ticks(["The budget comes from quotes before I buy", "Holding costs counted by the week", "Builders, agents and lawyers I trust in each town", "Partners get the real numbers, good or bad"])}</div>
-<div class="reveal" style="transition-delay:0.1s"><div class="premium-card card"><h3 class="h-xl">Work with me</h3><p class="measure mt-4 small">I work with private money partners, and I am always looking for the next property to buy.</p><div class="btn-row mt-6"><a href="contact.html?about=partner" class="btn btn-primary">Money partners</a><a href="contact.html?about=sell" class="btn btn-secondary">I buy property</a></div></div></div>
+<div class="reveal" style="transition-delay:0.1s"><div class="premium-card card"><h3 class="h-xl">Work with me</h3><p class="measure mt-4 small">I work with private money partners, and I am always looking for the next property to buy.</p><div class="btn-row mt-6"><a href="contact.html?about=partner" class="btn btn-primary">Enquire about being a money partner</a><a href="contact.html?about=sell" class="btn btn-secondary">Send me a property for sale</a></div></div></div>
 </div></div></section>
 '''
 page("about.html", "About · Savannah Carter",
