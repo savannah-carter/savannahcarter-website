@@ -188,6 +188,21 @@ page("index.html", "Savannah Carter · Property investor, New Zealand",
      "Savannah Carter buys, renovates, subdivides and sells houses across New Zealand. 23 deals since 2023. Get in touch about being a money partner or selling a property.",
      home, "")
 
+# ---------- before and after photos (kitchens, from her OneDrive deal folders) ----------
+BA = [("bledisloe", "Bledisloe Street", "Auckland"), ("cambridge", "Cambridge Street", "Ashburton"),
+      ("morton", "Morton Street", "Invercargill"), ("st-andrew", "St Andrew Street", "Invercargill"),
+      ("metzger", "Metzger Street", "Invercargill"), ("ritchie", "Ritchie Street", "Invercargill"),
+      ("mavora", "Mavora Crescent", "Invercargill")]
+ba_cards = "".join(
+    '<div class="reveal ba-card"><div class="ba-pair">'
+    '<figure><img src="assets/deals/%s-before.jpg" alt="%s kitchen before the renovation" width="1000" height="750" loading="lazy"><figcaption>Before</figcaption></figure>'
+    '<figure><img src="assets/deals/%s-after.jpg" alt="%s kitchen after the renovation" width="1000" height="750" loading="lazy"><figcaption>After</figcaption></figure>'
+    '</div><p class="mt-3"><span class="deal-street">%s</span> <span class="deal-town">%s</span></p></div>' % (k, s, k, s, s, t)
+    for k, s, t in BA)
+BA_SECTION = ('<section class="section"><div class="container"><div class="reveal"><h2 class="h2">Before and <span class="accent-italic">after</span></h2>'
+              '<p class="measure mt-4 body">A few of the kitchens from my finished renovations.</p></div>'
+              '<div class="grid gap-10 lg-cols-2 mt-10">%s</div></div></section>') % ba_cards
+
 # ---------- deals ----------
 deals = f'''<section class="section"><div class="container"><div class="reveal max-3xl"><p class="eyebrow c-amber">Deals</p><h1 class="h1 mt-4">Twenty-three deals since <span class="accent-italic">2023</span></h1><p class="measure mt-6 lead">Every property I have bought, newest first. Flips, subdivisions, joint ventures and one long-term hold, across ten towns from Invercargill to Auckland.</p></div></div></section>
 {STATS}
@@ -195,6 +210,7 @@ deals = f'''<section class="section"><div class="container"><div class="reveal m
 <div class="reveal">{table(UNDERWAY, "Deals underway")}</div></div></section>
 <section class="section tone-alt"><div class="container"><div class="reveal"><h2 class="h2">Completed</h2><p class="measure mt-4 body">{len(SOLD)} properties bought and sold.</p></div>
 <div class="reveal">{table(SOLD, "Completed deals")}</div></div></section>
+{BA_SECTION}
 <section class="section"><div class="container"><div class="reveal max-3xl"><h2 class="h2">Want to be part of the <span class="accent-italic">next</span> one?</h2><p class="measure mt-5 body">I work with private money partners, and I am always looking for the next property. If either is you, get in touch.</p><div class="btn-row mt-8"><a href="contact.html?about=partner" class="btn btn-primary">Become a money partner</a><a href="contact.html?about=sell" class="btn btn-secondary">Sell me a property</a></div></div></div></section>
 '''
 page("deals.html", "Deals · Savannah Carter",
