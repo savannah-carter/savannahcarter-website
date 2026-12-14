@@ -1,7 +1,7 @@
 /* Lead capture for every form on the site (lead magnet, guides, contact).
    Each enquiry is emailed to Savannah through FormSubmit (formsubmit.co, free).
    If FORM_ENDPOINT is emptied, submitting opens the visitor's email app instead. */
-var FORM_ENDPOINT = "https://formsubmit.co/ajax/savannahcarter30@gmail.com";
+var FORM_ENDPOINT = "https://formsubmit.co/ajax/9cd245e228daf94e0fc90f345610b26e";
 var FALLBACK_EMAIL = "savannahcarter30@gmail.com";
 
 /* First-touch click id and UTM capture (pure client side, no third party). */
@@ -77,6 +77,7 @@ function submitLead(data) {
     Object.keys(flat).forEach(function (k) { if (!flat[k]) delete flat[k]; });
     return fetch(FORM_ENDPOINT, {
       method: "POST",
+      referrerPolicy: "origin",
       headers: { "Content-Type": "application/json", "Accept": "application/json" },
       body: JSON.stringify(flat)
     }).then(function (res) {
