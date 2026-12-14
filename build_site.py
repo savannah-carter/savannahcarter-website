@@ -188,19 +188,20 @@ page("index.html", "Savannah Carter · Property investor, New Zealand",
      "Savannah Carter buys, renovates, subdivides and sells houses across New Zealand. 23 deals since 2023. Get in touch about being a money partner or selling a property.",
      home, "")
 
-# ---------- before and after photos (kitchens, from her OneDrive deal folders) ----------
-BA = [("bledisloe", "Bledisloe Street", "Auckland"), ("cambridge", "Cambridge Street", "Ashburton"),
-      ("morton", "Morton Street", "Invercargill"), ("st-andrew", "St Andrew Street", "Invercargill"),
-      ("metzger", "Metzger Street", "Invercargill"), ("ritchie", "Ritchie Street", "Invercargill"),
-      ("mavora", "Mavora Crescent", "Invercargill")]
+# ---------- before and after photos (from her OneDrive deal folders; mix of rooms) ----------
+BA = [("bledisloe", "Bledisloe Street", "Auckland", "Back of the house"), ("cambridge", "Cambridge Street", "Ashburton", "Front of the house"),
+      ("morton", "Morton Street", "Invercargill", "Kitchen"), ("st-andrew", "St Andrew Street", "Invercargill", "Lounge"),
+      ("metzger", "Metzger Street", "Invercargill", "Back of the house"), ("ritchie", "Ritchie Street", "Invercargill", "Bathroom"),
+      ("mavora", "Mavora Crescent", "Invercargill", "Kitchen")]
 ba_cards = "".join(
     '<div class="reveal ba-card"><div class="ba-pair">'
-    '<figure><img src="assets/deals/%s-before.jpg" alt="%s kitchen before the renovation" width="1000" height="750" loading="lazy"><figcaption>Before</figcaption></figure>'
-    '<figure><img src="assets/deals/%s-after.jpg" alt="%s kitchen after the renovation" width="1000" height="750" loading="lazy"><figcaption>After</figcaption></figure>'
-    '</div><p class="mt-3"><span class="deal-street">%s</span> <span class="deal-town">%s</span></p></div>' % (k, s, k, s, s, t)
-    for k, s, t in BA)
+    '<figure><img src="assets/deals/%s-before.jpg" alt="%s, %s before the renovation" width="1000" height="750" loading="lazy"><figcaption>Before</figcaption></figure>'
+    '<figure><img src="assets/deals/%s-after.jpg" alt="%s, %s after the renovation" width="1000" height="750" loading="lazy"><figcaption>After</figcaption></figure>'
+    '</div><p class="mt-3"><span class="deal-street">%s</span> <span class="deal-town">%s</span> <span class="deal-town">· %s</span></p></div>'
+    % (k, s, r.lower(), k, s, r.lower(), s, t, r)
+    for k, s, t, r in BA)
 BA_SECTION = ('<section class="section"><div class="container"><div class="reveal"><h2 class="h2">Before and <span class="accent-italic">after</span></h2>'
-              '<p class="measure mt-4 body">A few of the kitchens from my finished renovations.</p></div>'
+              '<p class="measure mt-4 body">A look inside and outside some of my finished renovations.</p></div>'
               '<div class="grid gap-10 lg-cols-2 mt-10">%s</div></div></section>') % ba_cards
 
 # ---------- deals ----------
