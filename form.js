@@ -1,8 +1,7 @@
 /* Lead capture for every form on the site (lead magnet, guides, contact).
-   Set FORM_ENDPOINT to a URL that accepts a JSON POST (CRM webhook, Zapier, Formspree etc).
-   While it is empty, submitting opens the visitor's email app with a prefilled message
-   to FALLBACK_EMAIL instead. */
-var FORM_ENDPOINT = "";
+   Each enquiry is emailed to Savannah through FormSubmit (formsubmit.co, free).
+   If FORM_ENDPOINT is emptied, submitting opens the visitor's email app instead. */
+var FORM_ENDPOINT = "https://formsubmit.co/ajax/savannahcarter30@gmail.com";
 var FALLBACK_EMAIL = "savannahcarter30@gmail.com";
 
 /* First-touch click id and UTM capture (pure client side, no third party). */
@@ -56,12 +55,35 @@ function submitLead(data) {
   };
 
   if (FORM_ENDPOINT) {
+    var flat = {
+      _subject: "savannahcarter.co.nz: " + payload.form + (payload.name ? " from " + payload.name : ""),
+      _template: "table",
+      _captcha: "false",
+      _replyto: payload.email,
+      Form: payload.form,
+      Name: payload.name,
+      Email: payload.email,
+      Phone: payload.phone,
+      Message: payload.message
+    };
+    Object.keys(payload.fields || {}).forEach(function (key) {
+      if (payload.fields[key]) flat[key.charAt(0).toUpperCase() + key.slice(1)] = payload.fields[key];
+    });
+    var att = payload.attribution || {};
+    if (att.utm_source) flat["UTM source"] = att.utm_source;
+    if (att.referrer) flat["Came from"] = att.referrer;
+    if (att.landing_page) flat["Landing page"] = att.landing_page;
+    flat["Page sent from"] = window.location.href;
+    Object.keys(flat).forEach(function (k) { if (!flat[k]) delete flat[k]; });
     return fetch(FORM_ENDPOINT, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload)
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify(flat)
     }).then(function (res) {
       if (!res.ok) throw new Error("Bad response " + res.status);
+      return res.json();
+    }).then(function (j) {
+      if (j && (j.success === false || j.success === "false")) throw new Error(j.message || "Not sent");
       return { ok: true };
     });
   }
