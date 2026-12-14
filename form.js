@@ -1,7 +1,9 @@
 /* Lead capture for every form on the site (lead magnet, guides, contact).
-   Each enquiry is emailed to Savannah through FormSubmit (formsubmit.co, free).
+   Each enquiry is emailed to Savannah through Web3Forms (web3forms.com, free).
+   The access key is public by design: it only lets the site send to her inbox.
    If FORM_ENDPOINT is emptied, submitting opens the visitor's email app instead. */
-var FORM_ENDPOINT = "https://formsubmit.co/ajax/9cd245e228daf94e0fc90f345610b26e";
+var FORM_ENDPOINT = "https://api.web3forms.com/submit";
+var WEB3FORMS_KEY = "78c310ca-4acf-48f6-81b4-dbb0c0aa5db0";
 var FALLBACK_EMAIL = "savannahcarter30@gmail.com";
 
 /* First-touch click id and UTM capture (pure client side, no third party). */
@@ -56,10 +58,10 @@ function submitLead(data) {
 
   if (FORM_ENDPOINT) {
     var flat = {
-      _subject: "savannahcarter.co.nz: " + payload.form + (payload.name ? " from " + payload.name : ""),
-      _template: "table",
-      _captcha: "false",
-      _replyto: payload.email,
+      access_key: WEB3FORMS_KEY,
+      subject: "savannahcarter.co.nz: " + payload.form + (payload.name ? " from " + payload.name : ""),
+      from_name: "savannahcarter.co.nz",
+      replyto: payload.email,
       Form: payload.form,
       Name: payload.name,
       Email: payload.email,
@@ -77,7 +79,6 @@ function submitLead(data) {
     Object.keys(flat).forEach(function (k) { if (!flat[k]) delete flat[k]; });
     return fetch(FORM_ENDPOINT, {
       method: "POST",
-      referrerPolicy: "origin",
       headers: { "Content-Type": "application/json", "Accept": "application/json" },
       body: JSON.stringify(flat)
     }).then(function (res) {
