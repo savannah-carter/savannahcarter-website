@@ -13,7 +13,7 @@ SCHEMA = json.dumps({"@context": "https://schema.org", "@type": "Person", "name"
                      "description": "Property investor buying, renovating, subdividing and selling houses across New Zealand.",
                      "image": SITE + "/assets/portrait-full.jpg", "address": {"@type": "PostalAddress", "addressCountry": "NZ"}})
 
-NAV = [("deals.html", "Deals"), ("index.html#money-partners", "Money partners"), ("index.html#sell", "Sell to me"), ("about.html", "About")]
+NAV = [("deals.html", "Deals"), ("index.html#money-partners", "Money partners"), ("index.html#sell", "I buy property"), ("about.html", "About")]
 
 def page(fname, title, desc, main, canon):
     nav = "".join('<a href="%s" class="nav-link nav-underline">%s</a>' % (h, t) for h, t in NAV)
@@ -82,7 +82,7 @@ def page(fname, title, desc, main, canon):
         <p class="eyebrow footer-col-title">Work with me</p>
         <ul class="footer-links mt-4">
           <li><a href="index.html#money-partners" class="nav-underline">Money partners</a></li>
-          <li><a href="index.html#sell" class="nav-underline">Sell me a property</a></li>
+          <li><a href="index.html#sell" class="nav-underline">I buy property</a></li>
         </ul>
       </nav>
     </div>
@@ -108,7 +108,7 @@ DEALS = [
     ("Hayton Road", "Christchurch", "Subdivision", "Jun 26", "Subdivision consent granted", True),
     ("Walsh Road", "New Plymouth", "Flip, joint venture", "Mar 26", "On the market", True),
     ("Johnston Street", "Gore", "Two units", "Jan 25", "On the market", True),
-    ("Trevors Road", "Ashburton", "Long-term hold", "Nov 23", "Held as a rental", True),
+    ("Trevors Road", "Ashburton", "Rental and development", "Nov 23", "Rented, development planned", True),
     ("Balmoral Street", "Timaru", "Flip, joint venture", "May 26", "Sold at auction Aug 26", False),
     ("Bledisloe Street", "Auckland", "Flip, joint venture", "May 26", "Sold Oct 26", False),
     ("Cambridge Street", "Ashburton", "Flip, joint venture", "Apr 26", "Sold Oct 26", False),
@@ -129,15 +129,13 @@ assert len(DEALS) == 23
 UNDERWAY = [d for d in DEALS if d[5]]
 SOLD = [d for d in DEALS if not d[5]]
 
-def rows(ds):
-    return "".join(
-        '<tr><td><span class="deal-street">%s</span><span class="deal-town">%s</span></td>'
-        '<td>%s</td><td>%s</td><td>%s</td></tr>' % (s, t, st, b, o) for s, t, st, b, o, _ in ds)
-
 def table(ds, caption):
-    return ('<div class="deal-table-wrap mt-8"><table class="deal-table"><caption class="sr-only">%s</caption>'
-            '<thead><tr><th scope="col">Property</th><th scope="col">Strategy</th><th scope="col">Bought</th><th scope="col">Where it is at</th></tr></thead>'
-            '<tbody>%s</tbody></table></div>') % (caption, rows(ds))
+    # card grid (she did not like tables, 14 Dec 26)
+    cards = "".join(
+        '<li class="reveal"><div class="premium-card card-lift card h-full"><p class="eyebrow c-quiet">%s</p>'
+        '<h3 class="h-xl mt-3">%s</h3><p class="small mt-1">%s · bought %s</p><p class="deal-status mt-4">%s</p></div></li>'
+        % (st, s, t, b, o) for s, t, st, b, o, _ in ds)
+    return '<ul class="deal-grid grid gap-6 sm-cols-2 lg-cols-3 mt-10" aria-label="%s">%s</ul>' % (caption, cards)
 
 STATS = ('<section class="section tone-alt"><div class="container"><div class="grid gap-8 sm-cols-3">'
          '<div class="reveal"><p class="stat">23 deals</p><p class="measure mt-2 small">bought since July 2023</p></div>'
@@ -165,7 +163,7 @@ home = f'''<section class="hero"><div class="container grid gap-10 items-center 
 <section class="section"><div class="container"><div class="grid gap-10 lg-split-a lg-gap-16">
 <div class="reveal"><img src="assets/site-demo.jpg" alt="Taking a plaster wall down during one of my renovations" width="1200" height="912" loading="lazy" class="img-rounded"></div>
 <div class="reveal" style="transition-delay:0.1s"><p class="eyebrow c-amber">What I do</p><h2 class="h2 mt-4">Houses that need <span class="accent-italic">work</span>, and sites with room to grow</h2><p class="measure mt-5 body">Most of my deals are tired houses I renovate and sell. Some have land I can subdivide, and a few I resell without touching. I work with builders, agents and lawyers I trust in each town, and I know my numbers before I buy.</p>
-{ticks(["Renovations and resales", "Subdivisions, selling the house and the new section", "Joint ventures with other investors and builders", "Long-term holds where the numbers suit"])}</div>
+{ticks(["Renovations and resales", "Subdivisions, selling the house and the new section", "Joint ventures with other investors and builders", "Rental and development projects"])}</div>
 </div></div></section>
 <section class="section tone-alt"><div class="container"><div class="reveal"><p class="eyebrow c-amber">Recent deals</p><h2 class="h2 mt-4">What I am <span class="accent-italic">working</span> on</h2></div>
 <div class="grid gap-6 lg-cols-3 mt-10">{cards}</div>
@@ -189,9 +187,9 @@ page("index.html", "Savannah Carter · Property investor, New Zealand",
      home, "")
 
 # ---------- before and after photos (from her OneDrive deal folders; mix of rooms) ----------
-BA = [("bledisloe", "Bledisloe Street", "Auckland", "Back of the house"), ("cambridge", "Cambridge Street", "Ashburton", "Front of the house"),
+BA = [("bledisloe", "Bledisloe Street", "Auckland", "Back of the house"), ("cambridge", "Cambridge Street", "Ashburton", "Lounge"),
       ("morton", "Morton Street", "Invercargill", "Kitchen"), ("st-andrew", "St Andrew Street", "Invercargill", "Lounge"),
-      ("metzger", "Metzger Street", "Invercargill", "Back of the house"), ("ritchie", "Ritchie Street", "Invercargill", "Bathroom"),
+      ("metzger", "Metzger Street", "Invercargill", "Bathroom"), ("ritchie", "Ritchie Street", "Invercargill", "Bathroom"),
       ("mavora", "Mavora Crescent", "Invercargill", "Kitchen")]
 ba_cards = "".join(
     '<div class="reveal ba-card"><div class="ba-pair">'
@@ -205,14 +203,14 @@ BA_SECTION = ('<section class="section"><div class="container"><div class="revea
               '<div class="grid gap-10 lg-cols-2 mt-10">%s</div></div></section>') % ba_cards
 
 # ---------- deals ----------
-deals = f'''<section class="section"><div class="container"><div class="reveal max-3xl"><p class="eyebrow c-amber">Deals</p><h1 class="h1 mt-4">Twenty-three deals since <span class="accent-italic">2023</span></h1><p class="measure mt-6 lead">Every property I have bought, newest first. Flips, subdivisions, joint ventures and one long-term hold, across ten towns from Invercargill to Auckland.</p></div></div></section>
+deals = f'''<section class="section"><div class="container"><div class="reveal max-3xl"><p class="eyebrow c-amber">Deals</p><h1 class="h1 mt-4">Twenty-three deals since <span class="accent-italic">2023</span></h1><p class="measure mt-6 lead">Every property I have bought, newest first. Flips, subdivisions, joint ventures and a rental and development project, across ten towns from Invercargill to Auckland.</p></div></div></section>
 {STATS}
 <section class="section"><div class="container"><div class="reveal"><h2 class="h2">Underway <span class="accent-italic">now</span></h2><p class="measure mt-4 body">{len(UNDERWAY)} properties being renovated, subdivided, sold or held.</p></div>
-<div class="reveal">{table(UNDERWAY, "Deals underway")}</div></div></section>
+{table(UNDERWAY, "Deals underway")}</div></section>
 <section class="section tone-alt"><div class="container"><div class="reveal"><h2 class="h2">Completed</h2><p class="measure mt-4 body">{len(SOLD)} properties bought and sold.</p></div>
-<div class="reveal">{table(SOLD, "Completed deals")}</div></div></section>
+{table(SOLD, "Completed deals")}</div></section>
 {BA_SECTION}
-<section class="section"><div class="container"><div class="reveal max-3xl"><h2 class="h2">Want to be part of the <span class="accent-italic">next</span> one?</h2><p class="measure mt-5 body">I work with private money partners, and I am always looking for the next property. If either is you, get in touch.</p><div class="btn-row mt-8"><a href="contact.html?about=partner" class="btn btn-primary">Become a money partner</a><a href="contact.html?about=sell" class="btn btn-secondary">Sell me a property</a></div></div></div></section>
+<section class="section"><div class="container"><div class="reveal max-3xl"><h2 class="h2">Want to be part of the <span class="accent-italic">next</span> one?</h2><p class="measure mt-5 body">I work with private money partners, and I am always looking for the next property. If either is you, get in touch.</p><div class="btn-row mt-8"><a href="contact.html?about=partner" class="btn btn-primary">Become a money partner</a><a href="contact.html?about=sell" class="btn btn-secondary">I buy property</a></div></div></div></section>
 '''
 page("deals.html", "Deals · Savannah Carter",
      "All 23 property deals Savannah Carter has bought since 2023: flips, subdivisions and joint ventures across New Zealand.",
@@ -220,7 +218,7 @@ page("deals.html", "Deals · Savannah Carter",
 
 # ---------- about ----------
 TIMELINE = [
-    ("2023", "My first flip, on Mavora Crescent in Invercargill, while I was still practising law. Then a long-term hold in Ashburton and my first joint venture."),
+    ("2023", "My first flip, on Mavora Crescent in Invercargill, while I was still practising law. Then a rental and development project in Ashburton and my first joint venture."),
     ("2024", "Seven purchases. My first subdivision, my first back-to-back resale, and enough deals that I left law after my fifth flip."),
     ("2025", "Four purchases, including a two-lot subdivision in Ashburton with a joint venture partner."),
     ("2026", "Nine purchases and new markets: Timaru, Christchurch, New Plymouth, Hāwera and Auckland."),
@@ -234,7 +232,7 @@ about = f'''<section class="section"><div class="container"><div class="grid gap
 <section class="section"><div class="container"><div class="grid gap-10 lg-split-a lg-gap-16">
 <div class="reveal"><p class="eyebrow c-amber">How I work</p><h2 class="h2 mt-4">Numbers first, <span class="accent-italic">always</span></h2>
 {ticks(["The budget comes from quotes before I buy", "Holding costs counted by the week", "Builders, agents and lawyers I trust in each town", "Partners get the real numbers, good or bad"])}</div>
-<div class="reveal" style="transition-delay:0.1s"><div class="premium-card card"><h3 class="h-xl">Work with me</h3><p class="measure mt-4 small">I work with private money partners, and I am always looking for the next property to buy.</p><div class="btn-row mt-6"><a href="contact.html?about=partner" class="btn btn-primary">Money partners</a><a href="contact.html?about=sell" class="btn btn-secondary">Sell me a property</a></div></div></div>
+<div class="reveal" style="transition-delay:0.1s"><div class="premium-card card"><h3 class="h-xl">Work with me</h3><p class="measure mt-4 small">I work with private money partners, and I am always looking for the next property to buy.</p><div class="btn-row mt-6"><a href="contact.html?about=partner" class="btn btn-primary">Money partners</a><a href="contact.html?about=sell" class="btn btn-secondary">I buy property</a></div></div></div>
 </div></div></section>
 '''
 page("about.html", "About · Savannah Carter",

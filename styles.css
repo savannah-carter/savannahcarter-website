@@ -424,3 +424,7 @@ textarea.input { resize: vertical; }
 .ba-pair figcaption { position: absolute; left: 0.5rem; top: 0.5rem; background: rgba(0,0,0,0.6); color: #fff; font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; padding: 0.2rem 0.55rem; border-radius: 999px; }
 .ba-card .deal-street { font-weight: 600; }
 .ba-card .deal-town { margin-left: 0.35rem; opacity: 0.7; }
+
+/* deal cards (replaced the tables) */
+.deal-grid { list-style: none; padding: 0; margin-left: 0; }
+.deal-grid > li { margin: 0; }
