@@ -395,3 +395,24 @@ textarea.input { resize: vertical; }
   }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* Deals CV table (14 Dec 26) */
+.deal-table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 16px; background: var(--card); }
+.deal-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.deal-table th { text-align: left; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--quiet); padding: 14px 18px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+.deal-table td { padding: 14px 18px; border-bottom: 1px solid var(--border); color: var(--muted-foreground); vertical-align: top; }
+.deal-table tr:last-child td { border-bottom: 0; }
+.deal-street { display: block; font-weight: 600; color: var(--foreground); }
+.deal-town { display: block; font-size: 13px; color: var(--quiet); }
+.deal-status { font-size: 14px; font-weight: 600; color: var(--amber); }
+@media (max-width: 640px) {
+  .deal-table thead { display: none; }
+  .deal-table, .deal-table tbody, .deal-table tr, .deal-table td { display: block; width: 100%; }
+  .deal-table tr { padding: 12px 0; border-bottom: 1px solid var(--border); }
+  .deal-table td { border: 0; padding: 2px 18px; }
+}
+.timeline { list-style: none; padding: 0; margin: 0; display: grid; gap: 28px; }
+@media (min-width: 900px) { .timeline { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.timeline-item { border-top: 2px solid var(--amber); padding-top: 16px; }
+.img-about { aspect-ratio: 4 / 5; object-position: top; max-height: 560px; }
+.stack-fields { display: grid; gap: 16px; }
